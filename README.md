@@ -13,9 +13,27 @@ Chaque exercice est un petit fichier qui ne compile pas ou dont les tests échou
 
 ## Installation
 
-1. Installez Rust avec [rustup](https://rustup.rs), ou mettez-le à jour : `rustup update stable`.
-2. Installez Rustlings : `cargo install rustlings --locked`.
-3. Récupérez ce dépôt : `git clone https://github.com/saimeunt/rustlings-fr.git`.
+1. Installez les prérequis de votre système : Rust a besoin d'un éditeur de liens C, et il faut Git pour récupérer les exercices.
+
+   | Système | À faire |
+   |---|---|
+   | Windows | Installez [Git for Windows](https://git-scm.com/download/win). L'installateur de l'étape 2 proposera les « Build Tools for Visual Studio » : acceptez (le téléchargement fait plusieurs Go). |
+   | macOS | `xcode-select --install` |
+   | Linux (Debian, Ubuntu) | `sudo apt install build-essential git` |
+
+2. Installez Rust avec [rustup](https://rustup.rs), ou mettez-le à jour : `rustup update stable`. Rouvrez ensuite votre terminal.
+3. Installez Rustlings : `cargo install rustlings --locked` (quelques minutes de compilation).
+4. Récupérez ce dépôt : `git clone https://github.com/saimeunt/rustlings-fr.git`, puis `cd rustlings-fr`.
+
+Pour vérifier, ces trois commandes doivent afficher un numéro de version :
+
+```
+cargo --version
+rustlings --version
+git --version
+```
+
+Le premier exercice, `intro1`, confirme que tout fonctionne. Plus tard, `git pull` récupère les exercices ajoutés ou corrigés.
 
 ## Utilisation
 
