@@ -1,0 +1,50 @@
+# rustlings-fr
+
+Des exercices en français pour apprendre [Rust](https://www.rust-lang.org/fr), à faire avec l'outil [Rustlings](https://rustlings.rust-lang.org).
+
+Chaque exercice est un petit fichier qui ne compile pas ou dont les tests échouent. À vous de le corriger : quand il compile et que ses tests passent, il est résolu.
+
+## Ce que c'est, et ce que ce n'est pas
+
+- **C'est** une série d'exercices originaux, écrits en français pour accompagner un cours d'initiation à Rust destiné à des personnes qui savent déjà programmer dans un autre langage (C, C++, Java, Python…).
+- **Ce n'est pas** une traduction des exercices officiels de Rustlings. Les exercices, leur ordre et leur nombre sont différents ; pour les exercices officiels, en anglais, voyez [rust-lang/rustlings](https://github.com/rust-lang/rustlings).
+- **Ce n'est pas** un projet officiel de Rust ni de Rustlings. Seul le format est commun : ces exercices sont des *community exercises*, que l'outil Rustlings sait lancer.
+- L'outil lui-même n'est pas traduit : ses messages, comme ceux du compilateur, sont en anglais. Les énoncés et les indices sont en français.
+
+## Installation
+
+1. Installez Rust avec [rustup](https://rustup.rs), ou mettez-le à jour : `rustup update stable`.
+2. Installez Rustlings : `cargo install rustlings --locked`.
+3. Récupérez ce dépôt : `git clone https://github.com/saimeunt/rustlings-fr.git`.
+
+## Utilisation
+
+Dans le dossier du dépôt, lancez :
+
+```
+rustlings
+```
+
+Rustlings affiche l'exercice en cours et le relance à chaque enregistrement du fichier. Ouvrez le dossier dans votre éditeur (avec [rust-analyzer](https://rust-analyzer.github.io), c'est plus confortable), lisez l'énoncé en commentaire, corrigez, enregistrez.
+
+| Touche | Effet |
+|---|---|
+| `n` | passer à l'exercice suivant, une fois celui-ci résolu |
+| `h` | afficher un indice |
+| `l` | lister les exercices et en choisir un |
+| `q` | quitter |
+
+Un conseil : avant de demander un indice, lisez le message du compilateur jusqu'au bout. Il indique presque toujours la ligne fautive, et souvent la correction.
+
+## Les exercices
+
+| Dossier | Thème |
+|---|---|
+| `00_intro` | Vérifier son installation |
+| `01_bases` | Variables, types, fonctions, conditions, boucles, tableaux et tuples |
+
+D'autres séries suivront : *ownership* et emprunts, structures, énumérations, gestion des erreurs, collections, traits, itérateurs, concurrence.
+
+## Licence
+
+[MIT](LICENSE), la même licence que Rustlings : vous pouvez utiliser, modifier et redistribuer ces exercices, y compris dans vos propres cours, à condition de conserver la mention de copyright et la licence.

@@ -1,0 +1,127 @@
+# rustlings-fr : des exercices en français au format des « community exercises » de Rustlings.
+# On lance `rustlings` dans ce dossier. Un exercice est résolu quand il compile et que ses tests passent.
+# Après toute modification : `rustlings dev check` (qui vérifie aussi les solutions).
+format_version = 1
+
+welcome_message = """
+Bienvenue dans rustlings-fr, des exercices en français pour apprendre Rust !
+
+1. Ouvrez ce dossier dans votre éditeur. Rustlings affiche, sous la barre de
+   progression, le chemin de l'exercice en cours.
+2. Chaque exercice contient des erreurs de compilation ou des tests qui échouent :
+   lisez les commentaires, corrigez, enregistrez. Rustlings relance l'exercice
+   à chaque enregistrement.
+3. Quand l'exercice est résolu, tapez `n` pour passer au suivant.
+4. Bloqué ? Lisez d'abord le message du compilateur en entier, puis tapez `h`
+   pour afficher un indice."""
+
+final_message = """
+Bravo, vous avez terminé tous les exercices !"""
+
+[[exercises]]
+name = "intro1"
+dir = "00_intro"
+test = false
+hint = """
+La macro `println!` attend son texte entre guillemets doubles :
+println!("…");"""
+
+[[exercises]]
+name = "variables1"
+dir = "01_bases"
+hint = """
+Lisez le message du compilateur jusqu'au bout : la ligne `help` propose la correction.
+Le mot-clé à ajouter est `mut`."""
+
+[[exercises]]
+name = "variables2"
+dir = "01_bases"
+hint = """
+Le mot-clé `as` convertit une valeur : `somme as f64`.
+Il faut convertir les deux entiers avant de diviser, sinon la division entière a déjà perdu les décimales."""
+
+[[exercises]]
+name = "variables3"
+dir = "01_bases"
+hint = """
+Une affectation ne peut pas changer le type d'une variable, une nouvelle déclaration si :
+let mot = mot.len();"""
+
+[[exercises]]
+name = "fonctions1"
+dir = "01_bases"
+hint = """
+Un paramètre s'écrit `nom: type`, et le type de retour suit une flèche :
+fn f(a: u32, b: u32) -> u32"""
+
+[[exercises]]
+name = "fonctions2"
+dir = "01_bases"
+hint = """
+Un point-virgule transforme une expression en instruction, qui ne vaut rien : `()`.
+La dernière ligne d'une fonction qui renvoie une valeur n'en prend pas."""
+
+[[exercises]]
+name = "fonctions3"
+dir = "01_bases"
+hint = """
+L'opérateur `%` donne le reste de la division.
+Une comparaison est déjà un `bool` : inutile d'écrire `if … { true } else { false }`."""
+
+[[exercises]]
+name = "conditions1"
+dir = "01_bases"
+hint = """
+Le corps de la fonction tient en une ligne :
+if a > b { a } else { b }
+Pas de point-virgule après les valeurs des branches."""
+
+[[exercises]]
+name = "conditions2"
+dir = "01_bases"
+hint = """
+Enchaînez les cas avec `else if`, et terminez par un `else` : sans lui,
+le `if` n'a pas de valeur quand aucune condition n'est vraie.
+Un `char` s'écrit entre apostrophes : 'B'."""
+
+[[exercises]]
+name = "boucles1"
+dir = "01_bases"
+hint = """
+L'intervalle `1..n` s'arrête avant `n`. Pour inclure `n`, on écrit `1..=n`."""
+
+[[exercises]]
+name = "boucles2"
+dir = "01_bases"
+hint = """
+`break valeur;` arrête la boucle, et la boucle entière vaut alors `valeur`.
+Comme `loop { … }` est la dernière expression de la fonction, c'est aussi ce qu'elle renvoie."""
+
+[[exercises]]
+name = "boucles3"
+dir = "01_bases"
+hint = """
+Un paramètre n'est pas modifiable : copiez-le dans une variable `let mut n = depart;`.
+Il vous faut aussi un compteur `mut`, et la boucle `while n != 1 { … }`.
+La nouvelle valeur de `n` peut s'écrire avec un `if` utilisé comme expression."""
+
+[[exercises]]
+name = "tableaux1"
+dir = "01_bases"
+hint = """
+Partez de la première note, `notes[0]`, dans une variable `mut`,
+puis remplacez-la chaque fois que la boucle rencontre une note plus grande."""
+
+[[exercises]]
+name = "tableaux2"
+dir = "01_bases"
+hint = """
+Gardez deux variables `mut`, initialisées avec `valeurs[0]`.
+La dernière expression de la fonction construit le tuple : `(min, max)`."""
+
+[[exercises]]
+name = "fibonacci"
+dir = "01_bases"
+hint = """
+Gardez deux variables : le terme courant et le précédent, et faites-les avancer `n` fois.
+Quand la variable de boucle ne sert pas, on la nomme `_` : `for _ in 0..n`."""

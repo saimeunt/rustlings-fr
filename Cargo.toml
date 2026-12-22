@@ -1,0 +1,30 @@
+# Don't edit the `bin` list manually! It is updated by `rustlings dev update`
+bin = [
+  { name = "intro1", path = "exercises/00_intro/intro1.rs" },
+  { name = "variables1", path = "exercises/01_bases/variables1.rs" },
+  { name = "variables2", path = "exercises/01_bases/variables2.rs" },
+  { name = "variables3", path = "exercises/01_bases/variables3.rs" },
+  { name = "fonctions1", path = "exercises/01_bases/fonctions1.rs" },
+  { name = "fonctions2", path = "exercises/01_bases/fonctions2.rs" },
+  { name = "fonctions3", path = "exercises/01_bases/fonctions3.rs" },
+  { name = "conditions1", path = "exercises/01_bases/conditions1.rs" },
+  { name = "conditions2", path = "exercises/01_bases/conditions2.rs" },
+  { name = "boucles1", path = "exercises/01_bases/boucles1.rs" },
+  { name = "boucles2", path = "exercises/01_bases/boucles2.rs" },
+  { name = "boucles3", path = "exercises/01_bases/boucles3.rs" },
+  { name = "tableaux1", path = "exercises/01_bases/tableaux1.rs" },
+  { name = "tableaux2", path = "exercises/01_bases/tableaux2.rs" },
+  { name = "fibonacci", path = "exercises/01_bases/fibonacci.rs" },
+]
+
+[package]
+name = "exercises"
+edition = "2024"
+# Don't publish the exercises on crates.io!
+publish = false
+
+[dependencies]
+
+[lints.clippy]
+# Le cours enseigne l'opérateur `%` : ne pas réclamer `.is_multiple_of()`.
+manual_is_multiple_of = "allow"
