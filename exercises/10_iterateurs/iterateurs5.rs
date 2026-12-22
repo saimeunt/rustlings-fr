@@ -7,7 +7,7 @@ fn nombre_de_voyelles(texte: &str) -> usize {
     todo!()
 }
 
-fn mot_le_plus_long(texte: &str) -> usize {
+fn longueur_du_plus_long_mot(texte: &str) -> usize {
     // TODO : la longueur du mot le plus long, 0 s'il n'y a aucun mot.
     todo!()
 }
@@ -17,7 +17,7 @@ fn main() {
     println!(
         "{} {}",
         nombre_de_voyelles("le crabe"),
-        mot_le_plus_long("le crabe aime la rouille")
+        longueur_du_plus_long_mot("le crabe aime la rouille")
     );
 }
 
@@ -33,8 +33,8 @@ mod tests {
     }
 
     #[test]
-    fn le_mot_le_plus_long() {
-        assert_eq!(mot_le_plus_long("le crabe aime la rouille"), 7);
-        assert_eq!(mot_le_plus_long("   "), 0);
+    fn le_plus_long_mot() {
+        assert_eq!(longueur_du_plus_long_mot("le crabe aime la rouille"), 7);
+        assert_eq!(longueur_du_plus_long_mot("   "), 0);
     }
 }

@@ -1,6 +1,6 @@
 // `Box<T>` place une valeur sur le tas et en garde le pointeur : la boîte possède la valeur
-// et la libère en sortant de sa portée. Elle est indispensable pour un type récursif, dont
-// la taille serait sinon infinie.
+// et la libère en sortant de sa portée. C'est le pointeur le plus simple pour un type récursif,
+// dont la taille serait sinon infinie.
 // Corrigez la définition de `Poupee` : une poupée russe contient, ou non, une poupée plus
 // petite.
 

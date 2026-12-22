@@ -1,7 +1,7 @@
 // Une valeur n'a qu'un propriétaire. Quand plusieurs parties du programme doivent vraiment
 // se la partager, `Rc<T>` compte les propriétaires : `Rc::clone(&rc)` en ajoute un, sans
 // copier la valeur, qui est libérée quand le dernier disparaît.
-// Corrigez `inscrire` : les deux lecteurs empruntent le même livre.
+// Corrigez `inscrire` : les deux lecteurs partagent le même livre.
 
 use std::rc::Rc;
 

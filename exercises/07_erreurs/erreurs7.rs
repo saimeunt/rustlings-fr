@@ -2,6 +2,8 @@
 // une note sur 20.
 // Écrivez `lire_note`. Ici `?` ne convient pas tel quel : l'erreur de `parse` n'est pas une
 // `ErreurNote`, c'est à vous de la traduire.
+// Convertissez le texte en `u32` : un nombre négatif est alors refusé par `parse`, et compte
+// donc comme `PasUnNombre`.
 
 #[derive(Debug, PartialEq)]
 enum ErreurNote {

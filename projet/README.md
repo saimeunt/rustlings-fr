@@ -22,7 +22,7 @@ Une ligne mal formée, une note hors de l'intervalle 0 à 20 ou une commande inc
 Ce dossier est un projet Cargo indépendant des exercices Rustlings : ouvrez un terminal **dans `projet/`**.
 
 - `cargo test` compile le projet et lance tous les tests. Au départ, ils échouent tous : chaque fonction à écrire contient `todo!()`. Le compilateur signale aussi des variables et des imports inutilisés : ces avertissements disparaissent à mesure que vous écrivez les fonctions.
-- `cargo test erreur` ne lance que les tests dont le nom contient « erreur » : pratique pour avancer étape par étape.
+- `cargo test erreur::` ne lance que les tests du module `erreur` : pratique pour avancer étape par étape (`releve::`, `stats::`, `commande::` pour les suivantes).
 - `cargo run -- notes.txt moyenne` lance le programme ; ce qui suit `--` est passé au programme, pas à Cargo.
 - `cargo clippy` signale les maladresses, `cargo fmt` met le code en forme.
 

@@ -1,5 +1,5 @@
 // Un trait peut fournir le corps d'une méthode : c'est l'implémentation par défaut, dont
-// héritent les types qui ne la redéfinissent pas.
+// disposent les types qui ne la redéfinissent pas.
 // Donnez à `presenter` une implémentation par défaut, qui renvoie « Je suis » suivi du nom,
 // puis laissez `Robot` s'en contenter.
 

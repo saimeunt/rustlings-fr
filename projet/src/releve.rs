@@ -92,6 +92,16 @@ mod tests {
     }
 
     #[test]
+    fn releve_nan_n_est_pas_une_note() {
+        // `"NaN".parse::<f64>()` réussit : c'est le test de l'intervalle qui doit le refuser.
+        let attendu = Err(Erreur::NoteInvalide {
+            numero: 1,
+            texte: String::from("NaN"),
+        });
+        assert_eq!(analyser_ligne("Ana;NaN", 1), attendu);
+    }
+
+    #[test]
     fn releve_un_fichier_entier() {
         let texte = "# notes du mois\nAna;15\n\nBob;8.5\n";
         assert_eq!(
