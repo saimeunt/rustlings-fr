@@ -1,0 +1,7 @@
+# Un relevé par ligne : nom;note
+Ana;15
+Bob;8.5
+Chloé;18
+
+Ana;12
+Bob;11.5

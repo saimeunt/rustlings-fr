@@ -45,8 +45,18 @@ Un conseil : avant de demander un indice, lisez le message du compilateur jusqu'
 | `02_ownership` | Possession, déplacement (*move*), `clone`, portée |
 | `03_emprunts` | Références `&` et `&mut`, règles du *borrow checker* |
 | `04_slices` | Slices, `String` et `&str`, bilan sur la possession et les emprunts |
+| `05_structures` | Structures, méthodes (`&self`, `&mut self`, `self`), fonctions associées, `derive` |
+| `06_enums` | Énumérations, `match`, `Option`, `if let`, motifs |
+| `07_erreurs` | `Result`, opérateur `?`, erreurs sur mesure, `unwrap` et ses alternatives |
+| `08_collections` | `Vec`, `HashMap`, modules et visibilité, écrire des tests |
+| `09_traits` | Traits, implémentations par défaut, fonctions et structures génériques, bornes |
+| `10_iterateurs` | *Closures*, itérateurs : `map`, `filter`, `collect`, `sum`, `find` |
+| `11_durees_de_vie` | Durées de vie dans les signatures, `Box`, `Rc` |
+| `12_concurrence` | Threads, `move`, `Arc`, `Mutex`, canaux |
 
-D'autres séries suivront : structures, énumérations, gestion des erreurs, collections, traits, itérateurs, concurrence.
+## Le projet
+
+Le dossier [`projet/`](projet/) contient un projet Cargo à part, à faire après les exercices : `carnet`, un petit outil en ligne de commande qui lit un fichier de notes et en tire des statistiques. Il se travaille avec `cargo test`, sans Rustlings ; son `README.md` décrit les étapes.
 
 Pour récupérer les nouvelles séries : `git pull`, puis relancez `rustlings`. Votre progression est conservée.
 

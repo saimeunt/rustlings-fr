@@ -305,3 +305,538 @@ dir = "04_slices"
 hint = """
 Construisez la chaîne inversée : partez de `String::new()`, une chaîne vide, et ajoutez-y
 chaque caractère de `texte.chars().rev()` avec `push`. Comparez ensuite avec `texte`."""
+
+[[exercises]]
+name = "structures1"
+dir = "05_structures"
+hint = """
+Un champ s'écrit `nom: Type`, suivi d'une virgule :
+struct Livre {
+    titre: String,
+    pages: u32,
+}"""
+
+[[exercises]]
+name = "structures2"
+dir = "05_structures"
+hint = """
+La syntaxe est `Point { x: 0, y: 0 }`. Comme pour une fonction, la dernière expression
+est la valeur renvoyée : pas de point-virgule."""
+
+[[exercises]]
+name = "structures3"
+dir = "05_structures"
+hint = """
+Le paramètre doit être de type `&mut Personne`. Le test passe déjà `&mut ana`."""
+
+[[exercises]]
+name = "methodes1"
+dir = "05_structures"
+hint = """
+fn surface(&self) -> u32 {
+    self.longueur * self.largeur
+}
+Dans la méthode, les champs se lisent à travers `self`."""
+
+[[exercises]]
+name = "methodes2"
+dir = "05_structures"
+hint = """
+`deposer` et `vider` changent `self.solde` : elles prennent `&mut self`.
+`solde` ne fait que lire : elle garde `&self`, sinon le second test ne compile plus."""
+
+[[exercises]]
+name = "methodes3"
+dir = "05_structures"
+hint = """
+Le champ `nom` est une `String`, et le paramètre une `&str` : convertissez avec
+`nom.to_string()`.
+fn new(nom: &str) -> Self {
+    Self { nom: …, score: … }
+}"""
+
+[[exercises]]
+name = "methodes4"
+dir = "05_structures"
+hint = """
+Dans l'ordre : `&self`, `&mut self`, `self`.
+Après `message.en_texte()`, `message` a été déplacé : il n'est plus utilisable."""
+
+[[exercises]]
+name = "derive1"
+dir = "05_structures"
+hint = """
+#[derive(Debug, Clone, PartialEq)]
+`assert_eq!` a besoin de `PartialEq` pour comparer et de `Debug` pour afficher les deux
+valeurs quand elles diffèrent."""
+
+[[exercises]]
+name = "rectangle"
+dir = "05_structures"
+hint = """
+Les signatures :
+fn new(largeur: u32, hauteur: u32) -> Self
+fn perimetre(&self) -> u32
+fn est_carre(&self) -> bool
+fn peut_contenir(&self, autre: &Rectangle) -> bool
+Quand une variable porte le nom du champ, `Self { largeur, hauteur }` suffit."""
+
+[[exercises]]
+name = "enums1"
+dir = "06_enums"
+hint = """
+Les variantes s'écrivent l'une après l'autre, séparées par des virgules :
+enum Feu {
+    Rouge,
+    Orange,
+    Vert,
+}"""
+
+[[exercises]]
+name = "enums2"
+dir = "06_enums"
+hint = """
+Le message du compilateur nomme le cas oublié : « pattern `&Feu::Orange` not covered ».
+Ajoutez la branche `Feu::Orange => 3,`."""
+
+[[exercises]]
+name = "enums3"
+dir = "06_enums"
+hint = """
+match forme {
+    Forme::Carre(cote) => cote * cote,
+    Forme::Rectangle(largeur, hauteur) => …,
+}"""
+
+[[exercises]]
+name = "enums4"
+dir = "06_enums"
+hint = """
+Le motif reprend la forme de la variante :
+Commande::Avancer { pas } => position + pas,"""
+
+[[exercises]]
+name = "option1"
+dir = "06_enums"
+hint = """
+if b == 0 { None } else { Some(a / b) }
+Un `i32` n'est pas une `Option<i32>` : il faut l'envelopper dans `Some`."""
+
+[[exercises]]
+name = "option2"
+dir = "06_enums"
+hint = """
+match prenom {
+    Some(p) => format!("Bonjour, {p} !"),
+    None => …,
+}"""
+
+[[exercises]]
+name = "option3"
+dir = "06_enums"
+hint = """
+if let Some(premier) = mots.first() {
+    phrase.push_str(premier);
+}
+Le bloc n'est exécuté que si l'`Option` contient une valeur, alors nommée `premier`."""
+
+[[exercises]]
+name = "match1"
+dir = "06_enums"
+hint = """
+Trois branches suffisent :
+0..=3 => 0,
+4..=17 | 65.. => 5,
+_ => 9,
+`65..` est un intervalle sans borne supérieure."""
+
+[[exercises]]
+name = "calculatrice"
+dir = "06_enums"
+hint = """
+Chaque branche renvoie une `Option` : `Operation::Addition => Some(a + b),`.
+Pour la division, soit un `if` dans la branche, soit une branche avec une condition :
+Operation::Division if b == 0 => None,"""
+
+[[exercises]]
+name = "erreurs1"
+dir = "07_erreurs"
+hint = """
+Le succès s'écrit `Ok(a / b)`, l'échec `Err(String::from("…"))`."""
+
+[[exercises]]
+name = "erreurs2"
+dir = "07_erreurs"
+hint = """
+match texte.parse::<i32>() {
+    Ok(nombre) => format!(…),
+    Err(_) => String::from("saisie invalide"),
+}
+Le motif `_` ignore le détail de l'erreur."""
+
+[[exercises]]
+name = "erreurs3"
+dir = "07_erreurs"
+hint = """
+let l = largeur.parse::<u32>()?;
+Si la conversion échoue, la fonction s'arrête là et renvoie l'erreur."""
+
+[[exercises]]
+name = "erreurs4"
+dir = "07_erreurs"
+hint = """
+Le type de retour devient `Result<u32, ParseIntError>`, et la dernière ligne `Ok(p * q)`."""
+
+[[exercises]]
+name = "erreurs5"
+dir = "07_erreurs"
+hint = """
+if age < 0 {
+    return Err(ErreurAge::Negatif);
+}
+Même chose pour `age > 150`, puis `Ok(age as u32)` en dernière ligne."""
+
+[[exercises]]
+name = "erreurs6"
+dir = "07_erreurs"
+hint = """
+`unwrap_or(valeur)` renvoie la valeur du `Ok`, ou la valeur de repli donnée sur un `Err`.
+Un `match` fait aussi l'affaire."""
+
+[[exercises]]
+name = "erreurs7"
+dir = "07_erreurs"
+hint = """
+let note = match texte.parse::<u32>() {
+    Ok(n) => n,
+    Err(_) => return Err(ErreurNote::PasUnNombre),
+};
+Il reste à comparer `note` à 20."""
+
+[[exercises]]
+name = "vec1"
+dir = "08_collections"
+hint = """
+let mut resultat = Vec::new();
+for i in 1..=n {
+    resultat.push(i * i);
+}
+resultat"""
+
+[[exercises]]
+name = "vec2"
+dir = "08_collections"
+hint = """
+`*p -= 10;` : l'étoile désigne la valeur pointée par la référence."""
+
+[[exercises]]
+name = "vec3"
+dir = "08_collections"
+hint = """
+match releves.get(jour) {
+    Some(valeur) => format!("{valeur} degrés"),
+    None => String::from("pas de relevé"),
+}"""
+
+[[exercises]]
+name = "vec4"
+dir = "08_collections"
+hint = """
+En parcourant une slice, `valeur` est une référence `&i32` : écrivez `*valeur` pour la
+comparer et pour l'ajouter au nouveau vecteur."""
+
+[[exercises]]
+name = "hashmap1"
+dir = "08_collections"
+hint = """
+let mut panier = HashMap::new();
+panier.insert(String::from("pommes"), 3);
+Les clés sont des `String` : un littéral doit être converti."""
+
+[[exercises]]
+name = "hashmap2"
+dir = "08_collections"
+hint = """
+match tarifs.get(article) {
+    Some(prix) => *prix,
+    None => 0,
+}"""
+
+[[exercises]]
+name = "hashmap3"
+dir = "08_collections"
+hint = """
+let mut compteurs = HashMap::new();
+for lettre in mot.chars() {
+    *compteurs.entry(lettre).or_insert(0) += 1;
+}
+compteurs"""
+
+[[exercises]]
+name = "modules1"
+dir = "08_collections"
+hint = """
+`pub fn ajouter_la_tva`. La fonction `tva` n'est appelée que depuis son propre module :
+elle peut rester privée."""
+
+[[exercises]]
+name = "tests1"
+dir = "08_collections"
+hint = """
+Par exemple : `assert!(est_bissextile(2024));`, `assert!(!est_bissextile(1900));`
+et `assert_eq!(jours_en_fevrier(2023), 28);`."""
+
+[[exercises]]
+name = "inventaire"
+dir = "08_collections"
+hint = """
+`ajouter` : `*self.articles.entry(article.to_string()).or_insert(0) += quantite;`
+`quantite` : un `match` sur `self.articles.get(article)`.
+`retirer` : un `match` sur `self.articles.get_mut(article)`. Dans la branche `Some(stock)`,
+`*stock` est la quantité : comparez-la, puis diminuez-la."""
+
+[[exercises]]
+name = "traits1"
+dir = "09_traits"
+hint = """
+Recopiez le bloc écrit pour `Chien` en changeant le type et le texte :
+impl Parlant for Chat {
+    fn parler(&self) -> String { … }
+}"""
+
+[[exercises]]
+name = "traits2"
+dir = "09_traits"
+hint = """
+Remplacez le point-virgule par un corps :
+fn presenter(&self) -> String {
+    format!("Je suis {}", self.nom())
+}"""
+
+[[exercises]]
+name = "traits3"
+dir = "09_traits"
+hint = """
+Le paramètre devient `article: &impl Vendable`."""
+
+[[exercises]]
+name = "traits4"
+dir = "09_traits"
+hint = """
+write!(f, "{}h{:02}", self.heures, self.minutes)
+`{:02}` affiche un nombre sur deux chiffres, complété par un zéro. Pas de point-virgule :
+la valeur de `write!` est le résultat de la fonction."""
+
+[[exercises]]
+name = "generiques1"
+dir = "09_traits"
+hint = """
+fn dernier<T>(valeurs: &[T]) -> Option<&T>
+Le corps ne change pas."""
+
+[[exercises]]
+name = "generiques2"
+dir = "09_traits"
+hint = """
+Le compilateur donne la réponse : « consider restricting type parameter `T` with trait
+`PartialOrd` ». La signature devient `fn minimum<T: PartialOrd>(a: T, b: T) -> T`."""
+
+[[exercises]]
+name = "generiques3"
+dir = "09_traits"
+hint = """
+struct Boite<T> {
+    contenu: T,
+}
+
+impl<T> Boite<T> {
+    fn new(contenu: T) -> Self { … }
+    fn ouvrir(self) -> T { … }
+}"""
+
+[[exercises]]
+name = "classement"
+dir = "09_traits"
+hint = """
+Partez du premier élément : `let mut gagnant = elements.first()?;` renvoie `None` tout de
+suite si la slice est vide. Parcourez ensuite la slice, et remplacez `gagnant` quand un
+élément a un score strictement plus grand. Terminez par `Some(gagnant)`."""
+
+[[exercises]]
+name = "closures1"
+dir = "10_iterateurs"
+hint = """
+let carre = |x| x * x;
+let est_pair = |x| x % 2 == 0;
+Les types des paramètres sont déduits de l'utilisation."""
+
+[[exercises]]
+name = "closures2"
+dir = "10_iterateurs"
+hint = """
+appliquer_deux_fois(prix, |p| p - reduction)
+La closure lit `reduction`, une variable de la fonction qui l'entoure."""
+
+[[exercises]]
+name = "iterateurs1"
+dir = "10_iterateurs"
+hint = """
+mots.iter().map(|mot| mot.to_uppercase()).collect()
+`collect` sait quoi construire grâce au type de retour de la fonction."""
+
+[[exercises]]
+name = "iterateurs2"
+dir = "10_iterateurs"
+hint = """
+mots.iter().filter(|mot| mot.len() > 4).copied().collect()
+`.iter()` donne des références vers les éléments : `.copied()` les remplace par des copies
+des éléments eux-mêmes, ici des `&str`."""
+
+[[exercises]]
+name = "iterateurs3"
+dir = "10_iterateurs"
+hint = """
+prix.iter().sum()
+prix.iter().filter(|p| **p == 0).count()
+prix.iter().copied().max()
+Dans `filter`, `p` est une référence vers une référence : d'où les deux étoiles."""
+
+[[exercises]]
+name = "iterateurs4"
+dir = "10_iterateurs"
+hint = """
+valeurs.iter().filter(|v| *v % 2 != 0).map(|v| v * v).sum()
+Écrivez `!= 0` plutôt que `== 1` : en Rust, `-3 % 2` vaut `-1`."""
+
+[[exercises]]
+name = "iterateurs5"
+dir = "10_iterateurs"
+hint = """
+texte.chars().filter(|c| "aeiouy".contains(*c)).count()
+texte.split_whitespace().map(|mot| mot.len()).max().unwrap_or(0)
+`max()` renvoie une `Option` : il n'y a pas de maximum quand il n'y a aucun mot."""
+
+[[exercises]]
+name = "iterateurs6"
+dir = "10_iterateurs"
+hint = """
+valeurs.iter().any(|v| *v < 0)
+ages.iter().all(|age| *age >= 18)
+valeurs.iter().find(|v| **v % 7 == 0)"""
+
+[[exercises]]
+name = "bulletin"
+dir = "10_iterateurs"
+hint = """
+`admis` : filter, puis map vers `eleve.nom.as_str()`, puis collect.
+`moyenne` : traitez d'abord le cas vide ; la somme s'écrit
+`let total: u32 = classe.iter().map(|eleve| eleve.note).sum();`
+`major` : `.max_by_key(…)` renvoie une `Option<&Eleve>` ; `.map(|eleve| eleve.nom.as_str())`
+transforme son contenu, comme sur un itérateur."""
+
+[[exercises]]
+name = "lifetimes1"
+dir = "11_durees_de_vie"
+hint = """
+Le compilateur propose la correction :
+fn plus_court<'a>(a: &'a str, b: &'a str) -> &'a str
+Le résultat peut venir de `a` comme de `b` : les trois références portent `'a`."""
+
+[[exercises]]
+name = "lifetimes2"
+dir = "11_durees_de_vie"
+hint = """
+`second` est libérée à l'accolade fermante, alors que `gagnant`, qui l'emprunte peut-être,
+sert encore après. Déclarez `second` au même niveau que `premier` : le bloc est inutile."""
+
+[[exercises]]
+name = "lifetimes3"
+dir = "11_durees_de_vie"
+hint = """
+fn sans_prefixe<'a>(texte: &'a str, prefixe: &str) -> &'a str
+Seuls `texte` et le résultat portent `'a`. Si `prefixe` la portait aussi, le compilateur
+exigerait qu'il vive aussi longtemps que le résultat, et le test serait refusé."""
+
+[[exercises]]
+name = "box1"
+dir = "11_durees_de_vie"
+hint = """
+Creuse(Box<Poupee>),
+Une `Box` a une taille connue, celle d'un pointeur, quelle que soit la valeur pointée."""
+
+[[exercises]]
+name = "box2"
+dir = "11_durees_de_vie"
+hint = """
+match liste {
+    Liste::Vide => 0,
+    Liste::Maillon(_, suite) => 1 + longueur(suite),
+}
+Pour `contient` : faux pour la liste vide ; sinon, la valeur du maillon est la cible, ou
+bien la suite la contient."""
+
+[[exercises]]
+name = "rc1"
+dir = "11_durees_de_vie"
+hint = """
+Pour Ana : `livre: Rc::clone(&livre)`. Seul le compteur augmente, le livre n'est pas copié.
+Bob peut ensuite recevoir `livre` lui-même."""
+
+[[exercises]]
+name = "rc2"
+dir = "11_durees_de_vie"
+hint = """
+Comptez les propriétaires en vie à chaque relevé : `a` seul, puis `a`, `b` et `c`,
+puis, après la fin du bloc et le `drop(b)`, `a` seul à nouveau."""
+
+[[exercises]]
+name = "threads1"
+dir = "12_concurrence"
+hint = """
+ouvrier.join().unwrap()
+`join` renvoie un `Err` si le thread a paniqué : ici, `unwrap` est acceptable."""
+
+[[exercises]]
+name = "threads2"
+dir = "12_concurrence"
+hint = """
+thread::spawn(move || texte.split_whitespace().count())
+Avec `move`, `texte` appartient au thread."""
+
+[[exercises]]
+name = "threads3"
+dir = "12_concurrence"
+hint = """
+ouvriers.push(thread::spawn(move || i * i));
+puis
+resultats.push(ouvrier.join().unwrap());"""
+
+[[exercises]]
+name = "arc1"
+dir = "12_concurrence"
+hint = """
+Remplacez `Rc` par `Arc` partout, y compris dans la ligne `use` : `use std::sync::Arc;`."""
+
+[[exercises]]
+name = "mutex1"
+dir = "12_concurrence"
+hint = """
+Dans la boucle : `*compteur.lock().unwrap() += 1;`
+À la fin : `*compteur.lock().unwrap()`
+`lock()` renvoie un `Result`, puis un accès qu'on déréférence avec `*`."""
+
+[[exercises]]
+name = "canaux1"
+dir = "12_concurrence"
+hint = """
+Dans le thread : `emetteur.send(mot.len()).unwrap();`
+À la fin : `recepteur.iter().sum()`"""
+
+[[exercises]]
+name = "somme_parallele"
+dir = "12_concurrence"
+hint = """
+let (gauche, droite) = valeurs.split_at(valeurs.len() / 2);
+let gauche = gauche.to_vec();
+let premier = thread::spawn(move || gauche.iter().sum::<u64>());
+Même chose pour la droite, puis additionnez les deux `join().unwrap()`."""
