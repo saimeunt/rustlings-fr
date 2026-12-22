@@ -15,6 +15,32 @@ bin = [
   { name = "tableaux1", path = "exercises/01_bases/tableaux1.rs" },
   { name = "tableaux2", path = "exercises/01_bases/tableaux2.rs" },
   { name = "fibonacci", path = "exercises/01_bases/fibonacci.rs" },
+  { name = "move1", path = "exercises/02_ownership/move1.rs" },
+  { name = "move2", path = "exercises/02_ownership/move2.rs" },
+  { name = "move3", path = "exercises/02_ownership/move3.rs" },
+  { name = "move4", path = "exercises/02_ownership/move4.rs" },
+  { name = "move5", path = "exercises/02_ownership/move5.rs" },
+  { name = "move6", path = "exercises/02_ownership/move6.rs" },
+  { name = "portee1", path = "exercises/02_ownership/portee1.rs" },
+  { name = "echange", path = "exercises/02_ownership/echange.rs" },
+  { name = "emprunt1", path = "exercises/03_emprunts/emprunt1.rs" },
+  { name = "emprunt2", path = "exercises/03_emprunts/emprunt2.rs" },
+  { name = "emprunt3", path = "exercises/03_emprunts/emprunt3.rs" },
+  { name = "emprunt4", path = "exercises/03_emprunts/emprunt4.rs" },
+  { name = "emprunt5", path = "exercises/03_emprunts/emprunt5.rs" },
+  { name = "emprunt6", path = "exercises/03_emprunts/emprunt6.rs" },
+  { name = "emprunt7", path = "exercises/03_emprunts/emprunt7.rs" },
+  { name = "emprunt8", path = "exercises/03_emprunts/emprunt8.rs" },
+  { name = "slices1", path = "exercises/04_slices/slices1.rs" },
+  { name = "slices2", path = "exercises/04_slices/slices2.rs" },
+  { name = "slices3", path = "exercises/04_slices/slices3.rs" },
+  { name = "chaines1", path = "exercises/04_slices/chaines1.rs" },
+  { name = "chaines2", path = "exercises/04_slices/chaines2.rs" },
+  { name = "chaines3", path = "exercises/04_slices/chaines3.rs" },
+  { name = "chaines4", path = "exercises/04_slices/chaines4.rs" },
+  { name = "bilan1", path = "exercises/04_slices/bilan1.rs" },
+  { name = "bilan2", path = "exercises/04_slices/bilan2.rs" },
+  { name = "palindrome", path = "exercises/04_slices/palindrome.rs" },
 ]
 
 [package]
@@ -28,3 +54,5 @@ publish = false
 [lints.clippy]
 # Le cours enseigne l'opérateur `%` : ne pas réclamer `.is_multiple_of()`.
 manual_is_multiple_of = "allow"
+# `&String` en paramètre est toléré : `&str` n'arrive qu'avec les slices.
+ptr_arg = "allow"

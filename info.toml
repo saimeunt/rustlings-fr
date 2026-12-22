@@ -125,3 +125,183 @@ dir = "01_bases"
 hint = """
 Gardez deux variables : le terme courant et le précédent, et faites-les avancer `n` fois.
 Quand la variable de boucle ne sert pas, on la nomme `_` : `for _ in 0..n`."""
+
+[[exercises]]
+name = "move1"
+dir = "02_ownership"
+hint = """
+La méthode `.clone()` fabrique une copie complète de la chaîne, avec sa propre mémoire :
+let copie = nom.clone();"""
+
+[[exercises]]
+name = "move2"
+dir = "02_ownership"
+hint = """
+`debut` n'était pas `mut`, et ce n'est pas un problème : la valeur a changé de propriétaire.
+Il suffit que le nouveau propriétaire soit déclaré avec `let mut`."""
+
+[[exercises]]
+name = "move3"
+dir = "02_ownership"
+hint = """
+Donnez à `longueur` une copie du titre, et gardez l'original : `longueur(titre.clone())`.
+Copier juste pour mesurer, c'est du gaspillage : la prochaine série d'exercices montre mieux."""
+
+[[exercises]]
+name = "move4"
+dir = "02_ownership"
+hint = """
+Récupérez la valeur rendue dans une variable : `let texte = majuscules(texte);`
+(le shadowing permet de garder le même nom)."""
+
+[[exercises]]
+name = "move5"
+dir = "02_ownership"
+hint = """
+Un paramètre se déclare modifiable comme une variable : `mut phrase: String`.
+`phrase.push('.')` ajoute un caractère, et la dernière expression rend la chaîne."""
+
+[[exercises]]
+name = "move6"
+dir = "02_ownership"
+hint = """
+Le message du compilateur le dit : « value moved here, in previous iteration of loop ».
+Donnez une copie à chaque tour : `compter(mot.clone())`."""
+
+[[exercises]]
+name = "portee1"
+dir = "02_ownership"
+hint = """
+Déclarez `texte` dans le bloc de la fonction elle-même, et non dans un bloc intérieur :
+il vivra alors jusqu'à la fin de la fonction, et pourra être complété puis renvoyé."""
+
+[[exercises]]
+name = "echange"
+dir = "02_ownership"
+hint = """
+Un tuple se construit entre parenthèses, et y placer une valeur la déplace : `(b, a)`."""
+
+[[exercises]]
+name = "emprunt1"
+dir = "03_emprunts"
+hint = """
+Le type du paramètre devient `&String`, et l'appelant prête sa valeur avec `&` :
+longueur(&titre)"""
+
+[[exercises]]
+name = "emprunt2"
+dir = "03_emprunts"
+hint = """
+Trois corrections : le paramètre devient `&mut String`, la variable `let mut phrase`,
+et l'appel `ajouter_point(&mut phrase)`."""
+
+[[exercises]]
+name = "emprunt3"
+dir = "03_emprunts"
+hint = """
+`compteur` est une référence, `*compteur` est le nombre lui-même :
+*compteur += 1;"""
+
+[[exercises]]
+name = "emprunt4"
+dir = "03_emprunts"
+hint = """
+Une référence voit toujours la valeur actuelle : elle ne peut pas garder « l'ancien » texte.
+Pour conserver un état passé, il faut une copie : `let apercu = texte.clone();`"""
+
+[[exercises]]
+name = "emprunt5"
+dir = "03_emprunts"
+hint = """
+Utilisez `a` pour la dernière fois avant de créer `b` :
+remontez `a.push('c');` d'une ligne."""
+
+[[exercises]]
+name = "emprunt6"
+dir = "03_emprunts"
+hint = """
+Ne renvoyez pas une référence mais la valeur elle-même : son propriétaire devient
+l'appelant, et rien n'est libéré. Le type de retour est `String`."""
+
+[[exercises]]
+name = "emprunt7"
+dir = "03_emprunts"
+hint = """
+Dans l'ordre : `&String` pour lire, `&mut String` pour modifier,
+`String` pour devenir propriétaire. Le test montre comment chaque fonction est appelée."""
+
+[[exercises]]
+name = "emprunt8"
+dir = "03_emprunts"
+hint = """
+`*valeur` lit le nombre désigné par la référence, et `*valeur = …;` le remplace.
+`maximum`, lui, est un simple `i32` : pas d'étoile."""
+
+[[exercises]]
+name = "slices1"
+dir = "04_slices"
+hint = """
+Le paramètre devient `valeurs: &[i32]`. Le corps de la fonction ne change pas."""
+
+[[exercises]]
+name = "slices2"
+dir = "04_slices"
+hint = """
+Les indices vont de 0 à 4 : on garde ceux de 1 à 3, donc `&valeurs[1..4]`."""
+
+[[exercises]]
+name = "slices3"
+dir = "04_slices"
+hint = """
+Parcourir une slice avec `for valeur in valeurs` donne des références `&i32` :
+écrivez `*valeur` pour obtenir le nombre."""
+
+[[exercises]]
+name = "chaines1"
+dir = "04_slices"
+hint = """
+Deux écritures équivalentes : `String::from("Rust")` ou `"Rust".to_string()`."""
+
+[[exercises]]
+name = "chaines2"
+dir = "04_slices"
+hint = """
+Le paramètre devient `texte: &str`. À l'appel, `&texte` (une `&String`) est converti
+automatiquement en `&str`."""
+
+[[exercises]]
+name = "chaines3"
+dir = "04_slices"
+hint = """
+for caractere in texte.chars() { … }
+Chaque `caractere` est un `char`, que l'on compare avec `==`."""
+
+[[exercises]]
+name = "chaines4"
+dir = "04_slices"
+hint = """
+for (position, caractere) in texte.char_indices() { … }
+À la première espace, sortez de la fonction avec `return &texte[..position];`.
+Si la boucle se termine sans avoir rien trouvé, renvoyez `texte`."""
+
+[[exercises]]
+name = "bilan1"
+dir = "04_slices"
+hint = """
+Pour que `debut` ne dépende plus de `phrase`, il doit posséder son propre texte :
+let debut = phrase[..7].to_string();"""
+
+[[exercises]]
+name = "bilan2"
+dir = "04_slices"
+hint = """
+Corrigez une erreur à la fois, en relançant après chacune :
+`copie` doit être un clone, `message` doit être `mut`,
+`ajouter_exclamation` attend `&mut message` et `longueur` attend `&message`."""
+
+[[exercises]]
+name = "palindrome"
+dir = "04_slices"
+hint = """
+Construisez la chaîne inversée : partez de `String::new()`, une chaîne vide, et ajoutez-y
+chaque caractère de `texte.chars().rev()` avec `push`. Comparez ensuite avec `texte`."""

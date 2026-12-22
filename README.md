@@ -42,8 +42,13 @@ Un conseil : avant de demander un indice, lisez le message du compilateur jusqu'
 |---|---|
 | `00_intro` | Vérifier son installation |
 | `01_bases` | Variables, types, fonctions, conditions, boucles, tableaux et tuples |
+| `02_ownership` | Possession, déplacement (*move*), `clone`, portée |
+| `03_emprunts` | Références `&` et `&mut`, règles du *borrow checker* |
+| `04_slices` | Slices, `String` et `&str`, bilan sur la possession et les emprunts |
 
-D'autres séries suivront : *ownership* et emprunts, structures, énumérations, gestion des erreurs, collections, traits, itérateurs, concurrence.
+D'autres séries suivront : structures, énumérations, gestion des erreurs, collections, traits, itérateurs, concurrence.
+
+Pour récupérer les nouvelles séries : `git pull`, puis relancez `rustlings`. Votre progression est conservée.
 
 ## Licence
 
